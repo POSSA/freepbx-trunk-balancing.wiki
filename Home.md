@@ -39,7 +39,7 @@ note: Each rule can be independently enabled or disabled. To let a call go throu
 When you have created your 'balanced trunk' you need to select them in your outbound routes. Go in the Outbound Route tab and select the proper balancedtrunk/ in the order you want.
 
 ### Examples
-Freedays
+#### Freedays
 Provider A is a provider you've chosen because it provides you with the best rate for calls to Mars. As a bonus, every time you resupply your account they are giving you 60 freedays of call to the Moon.
 
 Create the following balanced trunk:
@@ -61,7 +61,7 @@ Trunk Sequence:
     ProviderA (you don't need to use a balanced trunk here as there is no rules needed for Mars)
     the other more expensive trunk you may want to use for Mars
 
-Bundle
+#### Bundle
 Provider B had a bundle including 500 local/national free minutes per month. However the additional minutes are more expensive than through your provider C. You want to use your 500 minutes first before going to provider C.
 
 Create the following balanced trunk:
@@ -79,8 +79,7 @@ Trunk Sequence:
     ProviderC
     ProviderB (in case you have used all your bundle minutes, but C is unavailable for any reason, you still want to use B to make the call even if it's more expensive).
 
-Load balancing
-
+#### Load balancing
 Your providers A, B and C are giving you free calls to 1800 numbers, but they are stating that it cost them some to do it and you should not abuse it.
 You want to balance equally the 1800 calls between these three providers.
 
@@ -103,8 +102,7 @@ Trunk Sequence:
     ProviderA (in case of ProviderC failing when it's its turn to handle the call).
     ProviderB (in case of ProviderC and A failing when it's C turn to handle the call).
 
-Free night and week-end
-
+#### Free night and week-end
 Your provider A is cheaper than provider B. However provider B is free during night and week-end.
 
 Create a new time group:
