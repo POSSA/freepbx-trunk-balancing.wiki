@@ -11,8 +11,8 @@ When you reload, Freepbx will add in extensions_additional.conf the line exten =
 Every outbound call going through the [macro-dialout-trunk] (i.e. any call except dundi and enum) will then be evaluated by the trunkbalance.php agi.
 
 ### /agi-bin/trunkbalance.php :
-* First check if the trunk used is one of the 'balanced trunk', if not the agi returns to the macro without doing anything.
-* If the trunk is one of the 'balanced trunk', then the rules are evaluated in the following order.
+First check if the trunk used is one of the 'balanced trunk', if not the agi returns to the macro without doing anything.
+If the trunk is one of the 'balanced trunk', then the rules are evaluated in the following order.
 time condition: test the conditions if a time group was selected for this 'balanced trunk'.
 
 ratio rule: if the ratio is >1, pick a random number between 1 and the ratio. If the random is one, then the rule passed.
