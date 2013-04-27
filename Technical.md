@@ -19,7 +19,7 @@ ratio rule: if the ratio is >1, pick a random number between 1 and the ratio. If
 
 number of calls: pool the asteriskcrdrb database, table crd and request the number of 'ANSWERED' outbound calls made on the destination real trunk since the last billing date [or the beginning of the cdr if no date is entered] and matching the rules entered in 'balanced trunk' filter. If this number is below the max allowed by the rule, the rule passed.
 
-number of different calls: same as the previous rule, except that we add a DISTINCT clause in the sql query.
+number of different calls: same as the previous rule, except that we add a DISTINCT clause in the sql query. Ver 1.0.0 has logic flaw with this approach, if the outbound call matches one of the distinct numbers in the search result, call should be allowed regardless if whether maximum is reached. See ticket #9
 
 duration of calls: sum the billing time of calls made on the destination real trunk since the last billing date [or the beginning of the cdr if no date is entered] and matching the rules entered in 'balanced trunk' filter. If this number is below the max allowed by the rule, the rule passed.
 
