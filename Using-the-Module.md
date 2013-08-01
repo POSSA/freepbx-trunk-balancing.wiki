@@ -1,3 +1,5 @@
+Last edited August 1, 2013 by lgaetz for version 1.1.1. If following this guide for another version, expect very minor differences.
+
 ## Usage
 
 Trunk description: the name of the balanced trunk.
