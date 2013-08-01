@@ -11,7 +11,11 @@ Time Group: Select one of the FreePBX time group to add a time related condition
 Matching rules: This is the matching request that will be send to the CDR MySQL database. It has nothing to do with the actual number you have dialed. It should be entered in as a MySQL LIKE format. For instance if you want to match in the database all the international calls and you are dialing 011 for these calls, your matching rule will be '011%'. The % means any number of characters, the _ means one character only.
 To disable clear the entry. Separate multiple rules by a comma.
 
+Apply all matching rules: If multiple matching rules are defined, by default limits are calculated if any single rule matches. Enable this setting if all rules must be satisfied for a match.
+
 Not Matching rules: This is to exclude some numbers from the MySQL query in the database. It does use the same syntax than the Matching rules. For instance if you want to exclude local calls from the count and your local area code is 321 you will enter '321%'.  To disable, clear the entry. Separate multiple rules by a comma.
+
+Apply all non-matching rules: If multiple not matching rules are defined, by default limits are calculated if any single rule matches. Enable this setting if all rules must be satisfied for a match.
 
 Billing Cycle: Choose the frequency with which the billing cycle resets. Traditionally, the phone billing cycle would be monthly, that is that usage resets monthly on a specific date and time. There is also support for weekly, daily and floating cycles.
 
