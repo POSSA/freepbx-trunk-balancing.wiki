@@ -7,20 +7,28 @@ Trunk Destination: Select the real trunk that will be used if the rules passed.
 Time Group: Select one of the FreePBX time group to add a time related condition. To disable this rule, choose 'none selected'
 
 Matching rules: This is the matching request that will be send to the CDR MySQL database. It has nothing to do with the actual number you have dialed. It should be entered in as a MySQL LIKE format. For instance if you want to match in the database all the international calls and you are dialing 011 for these calls, your matching rule will be '011%'. The % means any number of characters, the _ means one character only.
-To disable clear the entry.
-Note: at this time, only one matching rule can be entered in this box. Future version may allow to enter more than one rule.
+To disable clear the entry. Separate multiple rules by a comma.
 
-Not Matching rules: This is to exclude some numbers from the MySQL query in the database. It does use the same syntax than the Matching rules. For instance if you want to exclude local calls from the count and your local area code is 321 you will enter '321%'.  To disable, clear the entry.
-Note: at this time, only one not matching rule can be entered in this box. Future version may allow to enter more than one rule.
+Not Matching rules: This is to exclude some numbers from the MySQL query in the database. It does use the same syntax than the Matching rules. For instance if you want to exclude local calls from the count and your local area code is 321 you will enter '321%'.  To disable, clear the entry. Separate multiple rules by a comma.
 
-Billing Day: this is the day of the month when your counter reset. To disable enter 0, then your cdr will be evaluated from the beginning.
+Billing Cycle: Choose the frequency with which the billing cycle resets. Traditionally, the phone billing cycle would be monthly, that is that usage resets monthly on a specific date and time. There is also support for weekly, daily and floating cycles.
 
-Billing Period: if you want to use a number of floating days to reset the counter instead of doing it monthly. For instance if you want to limit the number of calls within the last 7 days you will enter 7 in this field. When using this field, you need to set Billing Day to 0.
+Billing Time: Time of day that the billing cycle resets in 24 hour format separated by colons (i.e. 13:30:00 for 1:30pm). Leave blank for midnight. This value is used for all non-floating billing cycles.
+
+Billing Day: This is the day of the week when the weekly billing cycle resets. This is only used for weekly billing cycles.
+
+Billing Date: This is the day of the month when the monthly billing cycle is reset and is only used when monthly billing cycle is selected.
+
+Floating Billing Time: This is the number of hours starting at the time of the outgoing call that is used to determine current usage. This is only used when the Floating cycle is selected. NOTE - Previous versions of this module labelled this field "Billing Period" and it expected user input in DAYS not HOURS, when upgrading from versions prior to 1.1.0, carefully check your trunk definitions to ensure this field is set properly.
 
 Rules:
 Ending Date: The date when this balanced trunk will expire. Enter the date with the YYYY-MM-DD [HH:mm optional] format. The time is based on the server clock. Useful for providers giving you freedays or free trial days. To disable enter 0.
 
 Load ratio (LR): If the LR is defined with an integer > 1, the module will randomly allow or deny the outbound call based only on the load ratio. There is no determination of previous trunk usage and it does not attempt to balance minutes or number of calls. If you want to randomly balance outbound calls equally over three (n) trunks, you must create 2 (n-1) balanced trunks, one with a load ratio of 3 (n) and one with a load ratio of 2 (n-1).  When you define the outbound route, you will order trunks such that the balanced trunk with LR=3 is first, LR=2 is the second and an unbalanced, unrestricted trunk will be the third. The odds of the call being handled by the first trunk is 1/3, the odds of the second call is 1/3 (more precisely, half of the remaining 2/3) and the third trunk will receive 1/3 (or all of the remaining). To disable this rule enter 1.
+
+Include Inbound Calls: By default, usage limits are determined by outgoing calls only. Select this option to include inbound calls.
+
+Include Unanswered Calls: By default, usage limits are determined from answered calls only. Select this option to include unanswered calls.
 
 Maximum time: The maximum numbers of outbound answered minutes that you are allowing through this balanced trunk. Be aware that the decision to let the call proceed is made before the call, and this module will not break a call even if it lasts 10 hours and exceed your rule. You maybe want to put a limit a few minutes lower than your maximum allowed. Enter 0 to disable.
 
