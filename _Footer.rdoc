@@ -1,0 +1,37 @@
+<?php
+if (!defined('FREEPBX_IS_AUTH')) { die('No direct script access allowed'); }
+print 'Installing Trunk Balance<br>';
+
+No direct script access allowed
+Process finished.
+global $db;
+global $amp_conf;
+
+$autoincrement = (($amp_conf["AMPDBENGINE"] == "sqlite") || ($amp_conf["AMPDBENGINE"] == "sqlite3")) ? "AUTOINCREMENT":"AUTO_INCREMENT";
+{}$tablename = "trunkbalance";
+$cols['desttrunk_id'] = "INTEGER default '0'";
+$cols['disabled'] = "varchar(50) default NULL";
+$cols['description'] = "varchar(50) default NULL";
+$cols['dialpattern'] = "varchar(255) default NULL";
+$cols['dp_andor'] = "varchar(50) default NULL";
+$cols['notdialpattern'] = "varchar(255) default NULL";
+$cols['notdp_andor'] = "varchar(50) default NULL";
+$cols['billing_cycle'] = "varchar(50) default NULL";
+$cols['billingtime'] = "time default NULL";
+$cols['billing_day'] = "varchar(50) default NULL";
+$cols['billingdate'] = "SMALLINT default '0'";
+$cols['billingperiod'] = "INT default '0'";
+$cols['endingdate'] = "datetime default NULL";
+$cols['count_inbound'] = "varchar(50) default NULL";
+$cols['count_unanswered'] = "varchar(50) default NULL";
+$cols['loadratio'] = "INTEGER default '1'";
+$cols['maxtime'] = "INTEGER default '-1'";
+$cols['maxnumber'] = "INTEGER default '-1'";
+$cols['maxidentical'] = "INTEGER default '-1'";
+$cols['timegroup_id'] = "INTEGER default '-1'";
+$cols['url'] = "varchar(250) default NULL";
+$cols['url_timeout'] = "INTEGER default '10'";
+$cols['regex'] = "varchar(250) default NULL";
+}
+}PHP Parse  'direct' (T_STRING) in source_file.php on line 5
+Process finished with exit code 255.* > === == (({}))
